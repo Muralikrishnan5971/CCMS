@@ -1,0 +1,137 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CCMS | Login</title>
+
+    <link rel="stylesheet"
+          href="{% static 'portal/css/login.css' %}">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <!-- Left side: Application branding -->
+
+        <section class="branding">
+
+            <svg class="train-logo"
+                 viewBox="0 0 120 90"
+                 fill="none"
+                 aria-hidden="true">
+
+                <path d="M5 80 A55 55 0 0 1 115 80"
+                      stroke="white"
+                      stroke-width="4"/>
+
+                <rect x="39" y="25" width="42" height="49"
+                      rx="10" fill="white"/>
+
+                <rect x="44" y="33" width="14" height="20"
+                      rx="3" fill="#062650"/>
+
+                <rect x="62" y="33" width="14" height="20"
+                      rx="3" fill="#062650"/>
+
+                <circle cx="48" cy="64" r="4" fill="#062650"/>
+                <circle cx="72" cy="64" r="4" fill="#062650"/>
+
+                <path d="M48 75 L36 88 M72 75 L84 88
+                         M44 80 H76 M39 86 H81"
+                      stroke="white" stroke-width="3"/>
+
+            </svg>
+
+            <h1>CCMS</h1>
+
+            <h2>
+                Carriage Contract<br>
+                Management System
+            </h2>
+
+            <p class="department">
+                CARRIAGE WORKS, PERAMBUR<br>
+                SOUTHERN RAILWAY
+            </p>
+
+        </section>
+
+
+        <!-- Right side: Login form -->
+
+        <section class="login-section">
+
+            <form class="login-card" method="POST" action="{% url 'login' %}">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+
+                    <label for="username">Username</label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Authentication error message -->
+
+                {% if error %}
+
+                    <div class="login-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+
+                <!-- Login button -->
+
+                <button type="submit" class="login-button">
+                    Login
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script src="{% static 'portal/js/login.js' %}"></script>
+
+</body>
+</html>

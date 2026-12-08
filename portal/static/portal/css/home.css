@@ -1,0 +1,314 @@
+
+/* Global Settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #08264d;
+    --navy-light: #123760;
+    --background: #f1f5f9;
+    --white: #ffffff;
+    --text-secondary: #64748b;
+    --border: #d4deea;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--navy);
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Application Header */
+
+.app-header {
+    background-color: var(--navy);
+    color: var(--white);
+
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.train-logo {
+    width: 65px;
+    height: 55px;
+    flex-shrink: 0;
+}
+
+.brand-text h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.brand-text p {
+    font-size: 14px;
+    color: #d0ddeb;
+    margin-top: 5px;
+}
+
+
+/* Logout Button */
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 10px 20px;
+
+    background: transparent;
+    border: 1px solid #8a9db5;
+    border-radius: 6px;
+
+    color: var(--white);
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.logout-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.logout-button:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+
+/* Department Banner */
+
+.department-banner {
+    background-color: var(--navy-light);
+    color: #e2e8f0;
+
+    padding: 12px 20px;
+
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+
+/* Main Content */
+
+.main-content {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 60px 40px;
+
+    flex: 1;
+}
+
+
+/* Welcome Section */
+
+.welcome-section {
+    margin-bottom: 40px;
+}
+
+.welcome-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+
+/* Operation Cards */
+
+.operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.operation-card {
+    background-color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 40px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    box-shadow: 0 4px 12px rgba(8, 38, 77, 0.04);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.operation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(8, 38, 77, 0.09);
+}
+
+
+/* Operation Icons */
+
+.operation-icon {
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #e7eff9;
+    color: var(--navy-light);
+
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.operation-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+
+/* Card Text */
+
+.operation-card h3 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.operation-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+
+    max-width: 300px;
+    margin-bottom: 30px;
+}
+
+
+/* Operation Buttons */
+
+.operation-button {
+    width: 100%;
+    margin-top: auto;
+
+    background-color: var(--navy);
+    color: var(--white);
+
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.operation-button:hover:not(:disabled) {
+    background-color: var(--navy-light);
+}
+
+.operation-button:disabled {
+    cursor: not-allowed;
+}
+
+
+/* Footer */
+
+.app-footer {
+    background-color: var(--navy);
+    color: #c5d3e5;
+
+    text-align: center;
+    padding: 22px 20px;
+}
+
+.app-footer p {
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.app-footer span {
+    font-size: 11px;
+    color: #91a6bf;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .app-header {
+        padding: 16px 20px;
+    }
+
+    .train-logo {
+        width: 45px;
+        height: 40px;
+    }
+
+    .brand-text h1 {
+        font-size: 24px;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+    }
+
+    .main-content {
+        padding: 35px 20px;
+    }
+
+    .operation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section h2 {
+        font-size: 26px;
+    }
+
+    .department-banner {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .logout-button {
+        padding: 8px 12px;
+    }
+
+}

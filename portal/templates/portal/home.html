@@ -1,0 +1,216 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CCMS | Home</title>
+
+    <link rel="stylesheet"
+          href="{% static 'portal/css/home.css' %}">
+</head>
+
+<body>
+
+    <!-- Application Header -->
+
+    <header class="app-header">
+
+        <div class="header-brand">
+
+            <svg class="train-logo"
+                 viewBox="0 0 120 90"
+                 fill="none"
+                 aria-hidden="true">
+
+                <path d="M5 80 A55 55 0 0 1 115 80"
+                      stroke="white"
+                      stroke-width="4"/>
+
+                <rect x="39" y="25" width="42" height="49"
+                      rx="10" fill="white"/>
+
+                <rect x="44" y="33" width="14" height="20"
+                      rx="3" fill="#062650"/>
+
+                <rect x="62" y="33" width="14" height="20"
+                      rx="3" fill="#062650"/>
+
+                <circle cx="48" cy="64" r="4" fill="#062650"/>
+                <circle cx="72" cy="64" r="4" fill="#062650"/>
+
+                <path d="M48 75 L36 88 M72 75 L84 88
+                         M44 80 H76 M39 86 H81"
+                      stroke="white" stroke-width="3"/>
+
+            </svg>
+
+            <div class="brand-text">
+
+                <h1>CCMS</h1>
+
+                <p>Carriage Contract Management System</p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Logout -->
+
+        <form method="POST" action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="logout-button">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M10 17l5-5-5-5"/>
+                    <path d="M15 12H3"/>
+                    <path d="M12 3h7a2 2 0 0 1 2 2v14
+                             a2 2 0 0 1-2 2h-7"/>
+
+                </svg>
+
+                Logout
+
+            </button>
+
+        </form>
+
+    </header>
+
+
+    <!-- Department Banner -->
+
+    <div class="department-banner">
+
+        CARRIAGE WORKS, PERAMBUR | SOUTHERN RAILWAY
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <section class="welcome-section">
+
+            <h2>Welcome, {{ request.user.username }}</h2>
+
+            <p>Select an operation to continue.</p>
+
+        </section>
+
+
+        <section class="operation-grid">
+
+            <!-- New Coach Entry -->
+
+            <article class="operation-card">
+
+                <div class="operation-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16
+                                 a2 2 0 0 0 2 2h12
+                                 a2 2 0 0 0 2-2V8z"/>
+
+                        <path d="M14 2v6h6"/>
+                        <path d="M12 11v6"/>
+                        <path d="M9 14h6"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Enter a New Coach</h3>
+
+                <p>
+                    Register coach details, contractual
+                    works and warranty periods.
+                </p>
+
+                <button type="button"
+                        class="operation-button"
+                        disabled>
+
+                    New Entry &rarr;
+
+                </button>
+
+            </article>
+
+
+            <!-- Search Coach -->
+
+            <article class="operation-card">
+
+                <div class="operation-icon">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <circle cx="10.5" cy="10.5" r="7"/>
+                        <path d="M16 16l5 5"/>
+
+                    </svg>
+
+                </div>
+
+                <h3>Search a Coach</h3>
+
+                <p>
+                    Retrieve coach records, contract details
+                    and warranty information.
+                </p>
+
+                <button type="button"
+                        class="operation-button"
+                        disabled>
+
+                    Search Coach &rarr;
+
+                </button>
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="app-footer">
+
+        <p>Carriage Works, Perambur | Southern Railway</p>
+
+        <span>CCMS &middot; Version 1.0</span>
+
+    </footer>
+
+</body>
+</html>
