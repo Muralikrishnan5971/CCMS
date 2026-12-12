@@ -1,92 +1,376 @@
+
 /* =========================================
    CCMS - Enter a New Coach
    ========================================= */
 
+
+/* Page Container */
+
 .entry-container {
-
-    max-width: 1100px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 35px 24px 50px;
-
+    padding: 28px 24px 45px;
 }
 
 
 /* Breadcrumb Navigation */
 
 .breadcrumb {
-
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-
-    font-size: 14px;
-
+    font-size: 13px;
     color: var(--muted-color);
-
-    margin-bottom: 28px;
-
+    margin-bottom: 20px;
 }
 
-
 .breadcrumb a {
-
     color: var(--primary-color);
     text-decoration: none;
     font-weight: 600;
+}
 
+.breadcrumb a:hover {
+    text-decoration: underline;
 }
 
 
-.breadcrumb a:hover {
+/* Main White Panel */
 
-    text-decoration: underline;
-
+.entry-panel {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 28px;
 }
 
 
 /* Page Heading */
 
 .page-heading {
-
-    margin-bottom: 30px;
-
+    margin-bottom: 24px;
 }
-
 
 .page-heading h2 {
-
-    font-size: 30px;
-    font-weight: 700;
-
-    color: var(--primary-color);
-
-    margin-bottom: 10px;
-
+    font-size: 28px;
+    color: var(--text-color);
+    margin-bottom: 8px;
 }
-
 
 .page-heading p {
-
-    font-size: 15px;
+    font-size: 14px;
     color: var(--muted-color);
-    line-height: 1.6;
-
+    line-height: 1.5;
 }
 
+
+/* Section A Heading */
+
+.section-heading {
+    background-color: #f1f3f5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 17px;
+    color: var(--text-color);
+    margin-bottom: 18px;
+}
+
+
+/* Two Column Form Layout */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* Form Labels */
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+
+/* Input Fields */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+
+    background-color: #ffffff;
+    color: var(--text-color);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    transition: border-color 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted-color);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3979b7;
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+
+/* Section B - Contractual Works */
+
+.contract-section {
+    margin-top: 26px;
+}
+
+.contract-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.contract-section-heading h3 {
+    font-size: 17px;
+    color: var(--text-color);
+}
+
+#work-counter {
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+
+/* Empty State */
+
+.empty-state {
+    padding: 38px 16px;
+    text-align: center;
+
+    background-color: #f8fafc;
+
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+
+    margin-bottom: 14px;
+}
+
+.empty-state[hidden] {
+    display: none;
+}
+
+.empty-state h4 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.empty-state p {
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+
+/* Contract Work Card */
+
+.contract-work-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    overflow: hidden;
+    margin-bottom: 14px;
+}
+
+
+/* Contract Work Header */
+
+.contract-work-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: #f1f3f5;
+
+    border-bottom: 1px solid #cbd5e1;
+
+    padding: 12px 16px;
+}
+
+.contract-work-title {
+    font-size: 15px;
+    color: var(--text-color);
+}
+
+
+/* Contract Work Body */
+
+.contract-work-body {
+    padding: 16px;
+}
+
+
+/* Remove Button */
+
+.remove-work-button {
+    border: none;
+    background: transparent;
+    color: #b91c1c;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    padding: 5px 8px;
+}
+
+.remove-work-button:hover {
+    text-decoration: underline;
+}
+
+
+/* Add Contract Work Button */
+
+.add-work-button {
+    width: 100%;
+
+    padding: 13px 16px;
+
+    background-color: #ffffff;
+    color: var(--primary-color);
+
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.add-work-button:hover {
+    background-color: #edf2f7;
+}
+
+
+/* Form Action Buttons */
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 13px 24px;
+
+    border: 1px solid var(--primary-color);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.primary-button {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.primary-button:hover {
+    background-color: var(--primary-color);
+}
+
+.secondary-button {
+    background-color: #ffffff;
+    color: var(--primary-color);
+}
+
+.secondary-button:hover {
+    background-color: #edf2f7;
+}
+
+
+/* Form Feedback */
+
+#form-message {
+    font-size: 13px;
+    color: var(--muted-color);
+    line-height: 1.5;
+}
+
+#form-message:not(:empty) {
+    margin-top: 15px;
+}
+
+
+/* Responsive Layout */
 
 @media (max-width: 768px) {
 
     .entry-container {
+        padding: 20px 12px;
+    }
 
-        padding: 24px 16px;
-
+    .entry-panel {
+        padding: 18px;
     }
 
     .page-heading h2 {
-
         font-size: 24px;
+    }
 
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .contract-work-body {
+        padding: 14px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .primary-button,
+    .secondary-button {
+        width: 100%;
     }
 
 }

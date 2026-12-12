@@ -1,56 +1,427 @@
-{% extends 'portal/base.html' %}
 
+{% extends 'portal/base.html' %}
 {% load static %}
 
-
 {% block title %}
-
     CCMS | Enter a New Coach
-
 {% endblock %}
-
 
 {% block extra_css %}
 
     <link rel="stylesheet"
-          href="{% static 'portal/css/enter_new_coach.css' %}">
+          href="{% static 'portal/css/enter_new_coach.css' %}?v=4">
 
 {% endblock %}
 
 
 {% block content %}
 
-    <div class="entry-container">
+<div class="entry-container">
 
-        <nav class="breadcrumb">
+    <!-- Breadcrumb Navigation -->
 
-            <a href="{% url 'home' %}">Home</a>
+    <nav class="breadcrumb">
 
-            <span>/</span>
+        <a href="{% url 'home' %}">Home</a>
 
-            <span>Enter a New Coach</span>
+        <span>/</span>
 
-        </nav>
+        <span>Enter a New Coach</span>
 
+    </nav>
+
+
+    <div class="entry-panel">
+
+        <!-- Page Heading -->
 
         <section class="page-heading">
 
             <h2>Enter a New Coach</h2>
 
             <p>
-                Register coach details and associated
+                Enter coach information and associated
                 contractual works.
             </p>
 
         </section>
 
+
+        <!-- Main Entry Form -->
+
+        <form id="coach-entry-form"
+              method="POST"
+              action="{% url 'enter_new_coach' %}">
+
+            {% csrf_token %}
+
+
+            <!-- SECTION A: Basic Coach Information -->
+
+            <section class="coach-information">
+
+                <h3 class="section-heading">
+
+                    A. Basic Coach Information
+
+                </h3>
+
+
+                <div class="form-grid">
+
+                    <!-- Coach Number -->
+
+                    <div class="form-group">
+
+                        <label for="coach_number">
+                            Coach number *
+                        </label>
+
+                        <input type="text"
+                               id="coach_number"
+                               name="coach_number"
+                               placeholder="Enter coach number"
+                               maxlength="20"
+                               required>
+
+                    </div>
+
+
+                    <!-- Owning Railway -->
+
+                    <div class="form-group">
+
+                        <label for="owning_railway">
+                            Owning railway
+                        </label>
+
+                        <select id="owning_railway"
+                                name="owning_railway">
+
+                            <option value="">Select railway</option>
+
+                            <option value="SR">SR</option>
+                            <option value="SCR">SCR</option>
+                            <option value="SWR">SWR</option>
+                            <option value="SCOR">SCOR</option>
+                            <option value="CR">CR</option>
+                            <option value="ER">ER</option>
+                            <option value="ECR">ECR</option>
+                            <option value="ECoR">ECoR</option>
+                            <option value="NR">NR</option>
+                            <option value="NCR">NCR</option>
+                            <option value="NER">NER</option>
+                            <option value="NFR">NFR</option>
+                            <option value="NWR">NWR</option>
+                            <option value="SER">SER</option>
+                            <option value="SECR">SECR</option>
+                            <option value="WR">WR</option>
+                            <option value="WCR">WCR</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Coach Type -->
+
+                    <div class="form-group">
+
+                        <label for="coach_type">
+                            Coach type
+                        </label>
+
+                        <select id="coach_type"
+                                name="coach_type">
+
+                            <option value="">
+                                Select type (ICF / LHB)
+                            </option>
+
+                            <option value="ICF">ICF</option>
+
+                            <option value="LHB">LHB</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- AC / NON AC -->
+
+                    <div class="form-group">
+
+                        <label for="ac_type">
+                            AC/NON AC
+                        </label>
+
+                        <select id="ac_type"
+                                name="ac_type">
+
+                            <option value="">
+                                Select AC/NON AC
+                            </option>
+
+                            <option value="AC">AC</option>
+
+                            <option value="NON AC">NON AC</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- POH Entry Date -->
+
+                    <div class="form-group">
+
+                        <label for="entry_date">
+                            POH entry date
+                        </label>
+
+                        <input type="date"
+                               id="entry_date"
+                               name="entry_date">
+
+                    </div>
+
+
+                    <!-- POH Dispatch Date -->
+
+                    <div class="form-group">
+
+                        <label for="dispatch_date">
+                            POH dispatch date
+                        </label>
+
+                        <input type="date"
+                               id="dispatch_date"
+                               name="dispatch_date">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECTION B: Contractual Works -->
+
+            <section class="contract-section">
+
+                <div class="contract-section-heading">
+
+                    <h3>B. Contractual Works</h3>
+
+                    <span id="work-counter"
+                          aria-live="polite">
+
+                        0 works added
+
+                    </span>
+
+                </div>
+
+
+                <!-- Empty State -->
+
+                <div id="empty-state" class="empty-state">
+
+                    <h4>No contractual works added</h4>
+
+                    <p>
+                        Click the button below to add
+                        a contractual work.
+                    </p>
+
+                </div>
+
+
+                <!-- Dynamic Contract Work Cards -->
+
+                <div id="contract-works-container"></div>
+
+
+                <!-- Add Contract Work Button -->
+
+                <button type="button"
+                        id="add-contract-work"
+                        class="add-work-button">
+
+                    + Add Contract Work
+
+                </button>
+
+            </section>
+
+
+            <!-- Form Action Buttons -->
+
+            <div class="form-actions">
+
+                <button type="button"
+                        id="clear-form"
+                        class="secondary-button">
+
+                    Clear Form
+
+                </button>
+
+                <button type="submit"
+                        class="primary-button">
+
+                    Save Coach Record
+
+                </button>
+
+            </div>
+
+            <p id="form-message" role="status"></p>
+
+        </form>
+
     </div>
+
+
+    <!-- Reusable Contract Work Template -->
+
+    <template id="contract-work-template">
+
+        <article class="contract-work-card">
+
+            <div class="contract-work-header">
+
+                <h4 class="contract-work-title">
+                    Contract Work
+                </h4>
+
+                <button type="button"
+                        class="remove-work-button">
+
+                    Remove
+
+                </button>
+
+            </div>
+
+
+            <div class="contract-work-body">
+
+                <div class="form-grid">
+
+                    <!-- Shop / Subdivision -->
+
+                    <div class="form-group full-width">
+
+                        <label>Shop / Subdivision *</label>
+
+                        <select name="shop" required>
+
+                            <option value="">
+                                Select responsible shop
+                            </option>
+
+                            <option value="PAINT">PAINT</option>
+                            <option value="CRC">CRC</option>
+                            <option value="HCR">HCR</option>
+                            <option value="AB">AB</option>
+                            <option value="CF">CF</option>
+                            <option value="BR">BR</option>
+                            <option value="BL">BL</option>
+                            <option value="BIO TANK">BIO TANK</option>
+                            <option value="CB">CB</option>
+                            <option value="WT">WT</option>
+                            <option value="WR">WR</option>
+                            <option value="SP">SP</option>
+                            <option value="GC">GC</option>
+                            <option value="RT">RT</option>
+                            <option value="WTC">WTC</option>
+                            <option value="INSP">INSP</option>
+                            <option value="DBG">DBG</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Nature of Contractual Work -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Nature of contractual work *
+                        </label>
+
+                        <textarea
+                            name="work_description"
+                            rows="2"
+                            placeholder="Enter details of contractual work carried out"
+                            required></textarea>
+
+                    </div>
+
+
+                    <!-- Contract / Agreement Number -->
+
+                    <div class="form-group full-width">
+
+                        <label>
+                            Contract / Agreement number
+                        </label>
+
+                        <input type="text"
+                               name="contract_reference"
+                               maxlength="100"
+                               placeholder="Enter contract reference">
+
+                    </div>
+
+
+                    <!-- Warranty Period -->
+
+                    <div class="form-group">
+
+                        <label>
+                            Warranty period (months) *
+                        </label>
+
+                        <input type="number"
+                               name="warranty_months"
+                               min="0"
+                               max="2147483647"
+                               step="1"
+                               placeholder="e.g. 24"
+                               required>
+
+                    </div>
+
+
+                    <!-- Warranty Start Date -->
+
+                    <div class="form-group">
+
+                        <label>Warranty start date</label>
+
+                        <input type="date"
+                               name="warranty_start_date">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </template>
+
+</div>
 
 {% endblock %}
 
 
 {% block extra_js %}
 
-    <script src="{% static 'portal/js/enter_new_coach.js' %}"></script>
+    <script src="{% static 'portal/js/enter_new_coach.js' %}?v=4"></script>
 
 {% endblock %}
