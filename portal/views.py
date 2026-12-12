@@ -55,3 +55,12 @@ def logout_view(request):
     logout(request)
 
     return redirect('login')
+
+@login_required(login_url='login')
+def enter_new_coach_view(request):
+    return render(request, 'portal/enter_new_coach.html')
+
+
+@login_required(login_url='login')
+def search_coach_view(request):
+    return render(request, 'portal/search_coach.html')

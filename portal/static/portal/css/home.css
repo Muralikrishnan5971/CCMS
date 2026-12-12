@@ -237,6 +237,13 @@ body {
 
     cursor: pointer;
     transition: background-color 0.2s ease;
+
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: pointer;
+    
 }
 
 .operation-button:hover:not(:disabled) {

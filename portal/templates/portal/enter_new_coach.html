@@ -1,0 +1,56 @@
+{% extends 'portal/base.html' %}
+
+{% load static %}
+
+
+{% block title %}
+
+    CCMS | Enter a New Coach
+
+{% endblock %}
+
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'portal/css/enter_new_coach.css' %}">
+
+{% endblock %}
+
+
+{% block content %}
+
+    <div class="entry-container">
+
+        <nav class="breadcrumb">
+
+            <a href="{% url 'home' %}">Home</a>
+
+            <span>/</span>
+
+            <span>Enter a New Coach</span>
+
+        </nav>
+
+
+        <section class="page-heading">
+
+            <h2>Enter a New Coach</h2>
+
+            <p>
+                Register coach details and associated
+                contractual works.
+            </p>
+
+        </section>
+
+    </div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+
+    <script src="{% static 'portal/js/enter_new_coach.js' %}"></script>
+
+{% endblock %}
