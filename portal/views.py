@@ -10,6 +10,16 @@ from django.db import transaction, DatabaseError
 
 from .forms import CoachForm, ContractWorkForm
 
+from calendar import monthrange
+from datetime import date
+
+from django.db.models import F, Prefetch
+from django.utils import timezone
+
+from .models import Coach, ContractWork
+
+from django.views.decorators.cache import never_cache
+
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +28,7 @@ logger = logging.getLogger(__name__)
 # Login View
 # =========================================
 
+@never_cache
 def login_view(request):
 
     if request.user.is_authenticated:
@@ -53,6 +64,7 @@ def login_view(request):
 # Home View
 # =========================================
 
+@never_cache
 @login_required(login_url="login")
 def home_view(request):
 
@@ -63,6 +75,7 @@ def home_view(request):
 # Logout View
 # =========================================
 
+@never_cache
 @require_POST
 @login_required(login_url="login")
 def logout_view(request):
@@ -76,6 +89,7 @@ def logout_view(request):
 # Enter New Coach View
 # =========================================
 
+@never_cache
 @login_required(login_url="login")
 @require_http_methods(["GET", "POST"])
 def enter_new_coach_view(request):
@@ -230,11 +244,205 @@ def enter_new_coach_view(request):
     )
 
 
+def add_months(start_date, months):
+    """
+    Add calendar months to a date.
+    Handles different month lengths and leap years.
+    """
+
+    total_months = start_date.month - 1 + months
+
+    year = start_date.year + total_months // 12
+
+    month = total_months % 12 + 1
+
+    day = min(
+        start_date.day,
+        monthrange(year, month)[1]
+    )
+
+    return date(year, month, day)
+
+
+def calculate_warranty(work, today):
+    """
+    Calculate warranty expiry date and current status
+    for a contractual work.
+    """
+
+    work.warranty_expiry_date = None
+    work.warranty_status = "Unknown"
+    work.warranty_status_class = "unknown"
+
+    # No warranty provided
+
+    if work.warranty_months == 0:
+
+        work.warranty_status = "No warranty"
+        work.warranty_status_class = "no-warranty"
+
+        return
+
+    # Warranty start date unavailable
+
+    if not work.warranty_start_date:
+
+        return
+
+    # Calculate warranty expiry date
+
+    try:
+
+        work.warranty_expiry_date = add_months(
+            work.warranty_start_date,
+            work.warranty_months
+        )
+
+    except (ValueError, OverflowError):
+
+        return
+
+    # Warranty has not started
+
+    if today < work.warranty_start_date:
+
+        work.warranty_status = "Not yet started"
+        work.warranty_status_class = "pending"
+
+    # Warranty has expired
+
+    elif today >= work.warranty_expiry_date:
+
+        work.warranty_status = "Expired"
+        work.warranty_status_class = "expired"
+
+    # Warranty is currently active
+
+    else:
+
+        work.warranty_status = "Active"
+        work.warranty_status_class = "active"
+
+
+
 # =========================================
 # Search Coach View
 # =========================================
 
+
+@never_cache
 @login_required(login_url="login")
+@require_http_methods(["GET"])
 def search_coach_view(request):
 
-    return render(request, "portal/search_coach.html")
+    # Retrieve coach number from the URL
+
+    coach_number = request.GET.get(
+        "coach_number", ""
+    ).strip()
+
+    # Prepare the template context
+
+    context = {
+        "coach_number": coach_number,
+        "searched": False,
+        "coaches": [],
+        "search_error": None,
+    }
+
+    # Initial page load
+
+    if "coach_number" not in request.GET:
+
+        return render(
+            request,
+            "portal/search_coach.html",
+            context
+        )
+
+    # Search has been attempted
+
+    context["searched"] = True
+
+    # Validate coach number
+
+    if not coach_number:
+
+        context["search_error"] = (
+            "Please enter a coach number."
+        )
+
+        return render(
+            request,
+            "portal/search_coach.html",
+            context
+        )
+
+    if len(coach_number) > 20:
+
+        context["search_error"] = (
+            "Coach number cannot exceed 20 characters."
+        )
+
+        return render(
+            request,
+            "portal/search_coach.html",
+            context
+        )
+
+    try:
+
+        # Retrieve all matching POH records
+        # and their associated contractual works
+
+        coaches = list(
+            Coach.objects.filter(
+                coach_number__iexact=coach_number
+            )
+            .order_by(
+                F("entry_date").desc(nulls_last=True),
+                F("dispatch_date").desc(nulls_last=True),
+                "-id"
+            )
+            .prefetch_related(
+                Prefetch(
+                    "contract_works",
+                    queryset=ContractWork.objects.order_by("id")
+                )
+            )
+        )
+
+        # Get today's date
+
+        today = timezone.localdate()
+
+        # Calculate warranty information
+
+        for coach in coaches:
+
+            for work in coach.contract_works.all():
+
+                calculate_warranty(work, today)
+
+        # Pass the retrieved records to HTML
+
+        context["coaches"] = coaches
+
+    except DatabaseError:
+
+        logger.exception(
+            "Failed to retrieve coach records"
+        )
+
+        context["search_error"] = (
+            "Unable to retrieve coach records. "
+            "Please try again or contact the administrator."
+        )
+
+    # Render the search results
+
+    return render(
+        request,
+        "portal/search_coach.html",
+        context
+    )

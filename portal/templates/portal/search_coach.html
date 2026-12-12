@@ -1,16 +1,604 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>CCMS | Search Coach</title>
-</head>
-<body>
 
-    <h1>Search a Coach</h1>
+{% extends 'portal/base.html' %}
+{% load static %}
 
-    <p>Coach search page.</p>
 
-    <a href="{% url 'home' %}">Back to Home</a>
+{% block title %}
+    CCMS | Search a Coach
+{% endblock %}
 
-</body>
-</html>
+
+{% block extra_css %}
+
+    <link rel="stylesheet"
+          href="{% static 'portal/css/search_coach.css' %}?v=1">
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="search-container">
+
+    <!-- Breadcrumb Navigation -->
+
+    <nav class="breadcrumb">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <span>/</span>
+
+        <span>Search a Coach</span>
+
+    </nav>
+
+
+    <div class="search-panel">
+
+        <!-- Page Heading -->
+
+        <section class="page-heading">
+
+            <h2>Search a Coach</h2>
+
+            <p>
+                Retrieve coach information, contractual works
+                and warranty details.
+            </p>
+
+        </section>
+
+
+        <!-- Coach Search Form -->
+
+        <form class="coach-search-form"
+              method="GET"
+              action="{% url 'search_coach' %}">
+
+            <label for="coach_number">
+
+                Coach number
+
+            </label>
+
+            <div class="search-input-group">
+
+                <input type="text"
+                       id="coach_number"
+                       name="coach_number"
+                       value="{{ coach_number|default:'' }}"
+                       placeholder="Enter coach number"
+                       maxlength="20"
+                       autocomplete="off"
+                       required>
+
+                <button type="submit"
+                        class="search-button">
+
+                    <svg width="18"
+                         height="18"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="8"></circle>
+
+                        <line x1="21" y1="21"
+                              x2="16.65" y2="16.65"></line>
+
+                    </svg>
+
+                    Search
+
+                </button>
+
+                <a href="{% url 'search_coach' %}"
+                   class="clear-search-button">
+
+                    Clear
+
+                </a>
+
+            </div>
+
+        </form>
+
+
+        <!-- Search Results Section -->
+
+        <section class="search-results">
+
+            {% if search_error %}
+
+                <!-- Search Error -->
+
+                <div class="search-error" role="alert">
+
+                    {{ search_error }}
+
+                </div>
+
+
+            {% elif searched %}
+
+                {% if coaches %}
+
+                    <!-- Search Result Summary -->
+
+                    <div class="result-summary">
+
+                        <span class="result-indicator"></span>
+
+                        <strong>
+
+                            {{ coaches|length }}
+                            POH record{{ coaches|length|pluralize }}
+                            found
+
+                        </strong>
+
+                        <span>
+                            for coach {{ coach_number }}
+                        </span>
+
+                    </div>
+
+
+                    <!-- Multiple POH Records -->
+
+                    {% for coach in coaches %}
+
+                        <details class="poh-record"
+                                 {% if forloop.first %}open{% endif %}>
+
+                            <summary class="poh-record-header">
+
+                                <div class="poh-record-title">
+
+                                    <h3>
+
+                                        Coach {{ coach.coach_number }}
+
+                                    </h3>
+
+                                    <p>
+
+                                        POH:
+                                        {{ coach.entry_date|date:"d-m-Y"|default:"Not recorded" }}
+
+                                        to
+
+                                        {{ coach.dispatch_date|date:"d-m-Y"|default:"Not recorded" }}
+
+                                    </p>
+
+                                </div>
+
+                                <div class="poh-record-actions">
+
+                                    {% if forloop.first %}
+
+                                        <span class="latest-record">
+
+                                            Latest record
+
+                                        </span>
+
+                                    {% endif %}
+
+                                    <span class="expand-icon"
+                                          aria-hidden="true">
+
+                                        &#9662;
+
+                                    </span>
+
+                                </div>
+
+                            </summary>
+
+
+                            <div class="poh-record-body">
+
+                                <!-- SECTION A: Basic Coach Information -->
+
+                                <section class="coach-information">
+
+                                    <h3 class="section-heading">
+
+                                        A. Basic Coach Information
+
+                                    </h3>
+
+                                    <div class="information-grid">
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                Coach number
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.coach_number }}
+
+                                            </strong>
+
+                                        </div>
+
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                Owning railway
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.owning_railway|default:"Not recorded" }}
+
+                                            </strong>
+
+                                        </div>
+
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                Coach type
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.coach_type|default:"Not recorded" }}
+
+                                            </strong>
+
+                                        </div>
+
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                AC/NON AC
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.ac_type|default:"Not recorded" }}
+
+                                            </strong>
+
+                                        </div>
+
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                POH entry date
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.entry_date|date:"d-m-Y"|default:"Not recorded" }}
+
+                                            </strong>
+
+                                        </div>
+
+
+                                        <div class="information-item">
+
+                                            <span class="information-label">
+
+                                                POH dispatch date
+
+                                            </span>
+
+                                            <strong>
+
+                                                {{ coach.dispatch_date|date:"d-m-Y"|default:"Not recorded" }}
+
+                                            </strong>
+
+                                        </div>
+
+                                    </div>
+
+                                </section>
+
+
+                                <!-- SECTION B: Contractual Works -->
+
+                                <section class="contract-section">
+
+                                    <div class="contract-section-heading">
+
+                                        <h3 class="section-heading">
+
+                                            B. Contractual Works
+
+                                        </h3>
+
+                                        <span class="work-count">
+
+                                            {{ coach.contract_works.all|length }}
+                                            work{{ coach.contract_works.all|length|pluralize }}
+                                            found
+
+                                        </span>
+
+                                    </div>
+
+
+                                    {% for work in coach.contract_works.all %}
+
+                                        <article class="contract-work-card">
+
+                                            <!-- Contract Work Header -->
+
+                                            <div class="contract-work-header">
+
+                                                <h4>
+
+                                                    {{ forloop.counter }}.
+                                                    {{ work.shop }}
+
+                                                </h4>
+
+                                                <span class="warranty-status {{ work.warranty_status_class|default:'unknown' }}">
+
+                                                    {{ work.warranty_status|default:"Unknown" }}
+
+                                                </span>
+
+                                            </div>
+
+
+                                            <!-- Contract Work Details -->
+
+                                            <div class="contract-work-body">
+
+                                                <div class="information-grid">
+
+                                                    <div class="information-item full-width">
+
+                                                        <span class="information-label">
+
+                                                            Nature of contractual work
+
+                                                        </span>
+
+                                                        <p class="work-description">
+
+                                                            {{ work.work_description }}
+
+                                                        </p>
+
+                                                    </div>
+
+
+                                                    <div class="information-item full-width">
+
+                                                        <span class="information-label">
+
+                                                            Contract / Agreement number
+
+                                                        </span>
+
+                                                        <strong>
+
+                                                            {{ work.contract_reference|default:"Not recorded" }}
+
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="information-item">
+
+                                                        <span class="information-label">
+
+                                                            Warranty period
+
+                                                        </span>
+
+                                                        <strong>
+
+                                                            {{ work.warranty_months }}
+                                                            months
+
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="information-item">
+
+                                                        <span class="information-label">
+
+                                                            Warranty start date
+
+                                                        </span>
+
+                                                        <strong>
+
+                                                            {{ work.warranty_start_date|date:"d-m-Y"|default:"Not recorded" }}
+
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="information-item">
+
+                                                        <span class="information-label">
+
+                                                            Warranty expiry date
+
+                                                        </span>
+
+                                                        <strong class="expiry-date">
+
+                                                            {{ work.warranty_expiry_date|date:"d-m-Y"|default:"Not available" }}
+
+                                                        </strong>
+
+                                                    </div>
+
+
+                                                    <div class="information-item">
+
+                                                        <span class="information-label">
+
+                                                            Warranty status
+
+                                                        </span>
+
+                                                        <strong class="status-text {{ work.warranty_status_class|default:'unknown' }}">
+
+                                                            {{ work.warranty_status|default:"Unknown" }}
+
+                                                        </strong>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+
+                                        </article>
+
+
+                                    {% empty %}
+
+                                        <div class="no-contract-works">
+
+                                            <h4>No contractual works recorded</h4>
+
+                                            <p>
+
+                                                No contractual works are
+                                                associated with this POH record.
+
+                                            </p>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </section>
+
+                            </div>
+
+                        </details>
+
+                    {% endfor %}
+
+
+                {% else %}
+
+                    <!-- No Search Results -->
+
+                    <div class="search-empty-state">
+
+                        <svg width="48"
+                             height="48"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.5"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <circle cx="11" cy="11" r="8"></circle>
+
+                            <line x1="21" y1="21"
+                                  x2="16.65" y2="16.65"></line>
+
+                            <line x1="8" y1="8"
+                                  x2="14" y2="14"></line>
+
+                            <line x1="14" y1="8"
+                                  x2="8" y2="14"></line>
+
+                        </svg>
+
+                        <h3>No coach record found</h3>
+
+                        <p>
+
+                            No records are available for
+                            coach number
+                            <strong>{{ coach_number }}</strong>.
+
+                        </p>
+
+                        <p>
+
+                            Please verify the coach number
+                            and try again.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+            {% else %}
+
+                <!-- Initial Empty State -->
+
+                <div class="search-empty-state">
+
+                    <svg width="48"
+                         height="48"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.5"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+
+                        <circle cx="11" cy="11" r="8"></circle>
+
+                        <line x1="21" y1="21"
+                              x2="16.65" y2="16.65"></line>
+
+                    </svg>
+
+                    <h3>Search for a coach</h3>
+
+                    <p>
+
+                        Enter a coach number to retrieve
+                        its records.
+
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
