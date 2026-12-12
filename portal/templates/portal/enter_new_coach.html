@@ -2,14 +2,16 @@
 {% extends 'portal/base.html' %}
 {% load static %}
 
+
 {% block title %}
     CCMS | Enter a New Coach
 {% endblock %}
 
+
 {% block extra_css %}
 
     <link rel="stylesheet"
-          href="{% static 'portal/css/enter_new_coach.css' %}?v=4">
+          href="{% static 'portal/css/enter_new_coach.css' %}?v=5">
 
 {% endblock %}
 
@@ -47,7 +49,55 @@
         </section>
 
 
-        <!-- Main Entry Form -->
+        <!-- =====================================
+             Backend Success Messages
+             ===================================== -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="feedback-message {{ message.tags }}"
+                     role="status">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+
+        <!-- =====================================
+             Backend Validation Errors
+             ===================================== -->
+
+        {% if errors %}
+
+            <div class="feedback-message error"
+                 role="alert">
+
+                <strong>Unable to save coach record.</strong>
+
+                <ul>
+
+                    {% for error in errors %}
+
+                        <li>{{ error }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- =====================================
+             Main Entry Form
+             ===================================== -->
 
         <form id="coach-entry-form"
               method="POST"
@@ -276,6 +326,9 @@
 
             </div>
 
+
+            <!-- Frontend Validation and Saving Status -->
+
             <p id="form-message" role="status"></p>
 
         </form>
@@ -283,7 +336,9 @@
     </div>
 
 
-    <!-- Reusable Contract Work Template -->
+    <!-- =====================================
+         Reusable Contract Work Template
+         ===================================== -->
 
     <template id="contract-work-template">
 
@@ -422,6 +477,17 @@
 
 {% block extra_js %}
 
-    <script src="{% static 'portal/js/enter_new_coach.js' %}?v=4"></script>
+    <!-- Restore Submitted Data After Backend Errors -->
+
+    {% if submitted_data %}
+
+        {{ submitted_data|json_script:"submitted-data" }}
+
+    {% endif %}
+
+
+    <!-- Enter New Coach JavaScript -->
+
+    <script src="{% static 'portal/js/enter_new_coach.js' %}?v=5"></script>
 
 {% endblock %}

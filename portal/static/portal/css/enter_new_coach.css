@@ -374,3 +374,37 @@
     }
 
 }
+/* =========================================
+   Backend Feedback Messages
+   ========================================= */
+
+.feedback-message {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.feedback-message.success {
+    background-color: #f0fdf4;
+    border-color: #86efac;
+    color: #166534;
+}
+
+.feedback-message.error {
+    background-color: #fef2f2;
+    border-color: #fca5a5;
+    color: #991b1b;
+}
+
+.feedback-message ul {
+    margin-top: 8px;
+    padding-left: 22px;
+}
+
+.primary-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}

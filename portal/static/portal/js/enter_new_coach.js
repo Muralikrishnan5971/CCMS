@@ -3,7 +3,9 @@
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-  // References to HTML elements
+  /* =====================================
+     References to HTML Elements
+     ===================================== */
 
   const form = document.getElementById("coach-entry-form");
 
@@ -25,11 +27,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const dispatchDate = document.getElementById("dispatch_date");
 
+  const saveButton = form.querySelector('button[type="submit"]');
+
   let nextWorkId = 1;
 
+  let isSubmitting = false;
+
   /* =====================================
-       Update Contract Work Numbering
-       ===================================== */
+     Update Contract Work Numbering
+     ===================================== */
 
   function updateContractWorks() {
     const cards = container.querySelectorAll(".contract-work-card");
@@ -48,10 +54,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* =====================================
-       Add Contract Work
-       ===================================== */
+     Add Contract Work
+     ===================================== */
 
-  function addContractWork() {
+  function addContractWork(shouldFocus = true) {
     // Clone the reusable HTML template
 
     const clone = template.content.cloneNode(true);
@@ -94,16 +100,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
     formMessage.textContent = "";
 
-    card.querySelector("select").focus();
+    // Focus on shop selection when manually adding a work
+
+    if (shouldFocus) {
+      card.querySelector("select").focus();
+    }
+
+    return card;
   }
 
   /* Add Contract Work Button Event */
 
-  addButton.addEventListener("click", addContractWork);
+  addButton.addEventListener("click", function () {
+    addContractWork();
+  });
 
   /* =====================================
-       Validate POH Dates
-       ===================================== */
+     Validate POH Dates
+     ===================================== */
 
   function validateDates() {
     dispatchDate.min = entryDate.value;
@@ -126,8 +140,8 @@ document.addEventListener("DOMContentLoaded", function () {
   dispatchDate.addEventListener("change", validateDates);
 
   /* =====================================
-       Clear Form
-       ===================================== */
+     Clear Form
+     ===================================== */
 
   clearButton.addEventListener("click", function () {
     const confirmed = window.confirm(
@@ -150,28 +164,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
     formMessage.textContent = "";
 
+    // Remove previous backend feedback messages
+
+    document.querySelectorAll(".feedback-message").forEach(function (message) {
+      message.remove();
+    });
+
     document.getElementById("coach_number").focus();
   });
 
   /* =====================================
-       Temporary Save Function
-       ===================================== */
+     Save Coach Record
+     ===================================== */
 
   form.addEventListener("submit", function (event) {
-    // Prevent actual submission until
-    // backend integration is completed
+    // Prevent repeated submissions
 
-    event.preventDefault();
+    if (isSubmitting) {
+      event.preventDefault();
+
+      return;
+    }
+
+    // Validate POH dates
 
     validateDates();
 
+    // Validate HTML form fields
+
     if (!form.reportValidity()) {
+      event.preventDefault();
+
       return;
     }
+
+    // Validate coach number
 
     const coachNumber = document.getElementById("coach_number");
 
     if (!coachNumber.value.trim()) {
+      event.preventDefault();
+
       formMessage.textContent = "Please enter a valid coach number.";
 
       coachNumber.focus();
@@ -179,12 +212,16 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
+    // Validate contractual work descriptions
+
     const descriptions = container.querySelectorAll(
       'textarea[name="work_description"]',
     );
 
     for (const description of descriptions) {
       if (!description.value.trim()) {
+        event.preventDefault();
+
         formMessage.textContent = "Please enter a valid work description.";
 
         description.focus();
@@ -193,13 +230,70 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }
 
-    formMessage.textContent =
-      "Form validation successful. " +
-      "Database integration is pending. " +
-      "No record has been saved.";
+    // All frontend validations have passed
+
+    isSubmitting = true;
+
+    saveButton.disabled = true;
+
+    saveButton.textContent = "Saving...";
+
+    formMessage.textContent = "Saving coach record. Please wait.";
+
+    // Allow normal HTTP POST submission to Django
   });
 
-  /* Initialise Page */
+  /* =====================================
+     Restore Previously Submitted Data
+     ===================================== */
+
+  const submittedDataElement = document.getElementById("submitted-data");
+
+  if (submittedDataElement) {
+    const submittedData = JSON.parse(submittedDataElement.textContent);
+
+    // Restore basic coach information
+
+    Object.entries(submittedData.coach).forEach(function ([name, value]) {
+      const field = form.elements.namedItem(name);
+
+      if (field) {
+        field.value = value ?? "";
+      }
+    });
+
+    // Restore contractual works
+
+    submittedData.works.forEach(function (work) {
+      const card = addContractWork(false);
+
+      Object.entries(work).forEach(function ([name, value]) {
+        const field = card.querySelector(`[name="${name}"]`);
+
+        if (field) {
+          field.value = value ?? "";
+        }
+      });
+    });
+  }
+
+  /* =====================================
+     Restore Save Button on Back Navigation
+     ===================================== */
+
+  window.addEventListener("pageshow", function () {
+    isSubmitting = false;
+
+    saveButton.disabled = false;
+
+    saveButton.textContent = "Save Coach Record";
+
+    formMessage.textContent = "";
+  });
+
+  /* =====================================
+     Initialise Page
+     ===================================== */
 
   validateDates();
 
